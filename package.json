@@ -1,0 +1,14 @@
+{
+  "name": "tanstack-elysia-app",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,green \"bun run dev:backend\" \"bun run dev:frontend\"",
+    "dev:backend": "cd backend && bun run dev",
+    "dev:frontend": "cd frontend && bun run dev",
+    "install:all": "cd backend && bun install && cd ../frontend && bun install",
+    "setup": "bun install && bun run install:all"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
